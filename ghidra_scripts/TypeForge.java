@@ -24,7 +24,7 @@ public class TypeForge extends GhidraScript {
 
         println("====================== TypeForge ======================");
 
-        if(!Logging.init()) {
+        if (!Logging.init()) {
             println("Logging init failed.");
             return;
         }
@@ -38,16 +38,16 @@ public class TypeForge extends GhidraScript {
 
         if (mainFunc.isEmpty()) {
             println("No main function found.");
-            Logging.warn("TypeForge","No main function found");
+            Logging.warn("TypeForge", "No main function found");
             return;
         }
-        Logging.info("TypeForge","Number of main functions: " + mainFunc.size());
+        Logging.info("TypeForge", "Number of main functions: " + mainFunc.size());
 
         long startAnalysisTime = System.currentTimeMillis();
 
         // Function node and CallGraph Statistics
         Set<Function> meaningfulFunctions = FunctionHelper.getMeaningfulFunctions();
-        Logging.info("TypeForge","Number of meaningful functions: " + meaningfulFunctions.size());
+        Logging.info("TypeForge", "Number of meaningful functions: " + meaningfulFunctions.size());
 
         CallGraph cg = CallGraph.getCallGraph();
 
@@ -66,10 +66,14 @@ public class TypeForge extends GhidraScript {
         reTyper.run();
         Global.retypingEndTime = System.currentTimeMillis();
 
-        Logging.info("TypeForge","Type Analysis time: " + (Global.typeAnalysisEndTime - Global.typeAnalysisBeginTime) / 1000.00 + "s");
-        Logging.info("TypeForge","ReTyping time: " + (Global.retypingEndTime - Global.retypingBeginTime) / 1000.00 + "s");
-        Logging.info("TypeForge","Total time: " + (Global.retypingEndTime  - Global.typeAnalysisBeginTime) / 1000.00 + "s");
-        Logging.info("TypeForge", "Prepare Analysis time: " + (Global.prepareAnalysisEndTime - Global.prepareAnalysisBeginTime) / 1000.00 + "s");
+        Logging.info("TypeForge",
+                "Type Analysis time: " + (Global.typeAnalysisEndTime - Global.typeAnalysisBeginTime) / 1000.00 + "s");
+        Logging.info("TypeForge",
+                "ReTyping time: " + (Global.retypingEndTime - Global.retypingBeginTime) / 1000.00 + "s");
+        Logging.info("TypeForge",
+                "Total time: " + (Global.retypingEndTime - Global.typeAnalysisBeginTime) / 1000.00 + "s");
+        Logging.info("TypeForge", "Prepare Analysis time: "
+                + (Global.prepareAnalysisEndTime - Global.prepareAnalysisBeginTime) / 1000.00 + "s");
     }
 
     protected boolean prepare() throws Exception {
@@ -82,10 +86,10 @@ public class TypeForge extends GhidraScript {
 
         Language language = this.currentProgram.getLanguage();
         if (language == null) {
-            Logging.error("TypeForge","Language not found");
+            Logging.error("TypeForge", "Language not found");
             return false;
         } else {
-            Logging.info("TypeForge","Language: " + language.getLanguageID());
+            Logging.info("TypeForge", "Language: " + language.getLanguageID());
             return true;
         }
     }
@@ -106,6 +110,7 @@ public class TypeForge extends GhidraScript {
 
             if (key.equals("output")) {
                 this.outputDir = new File(value);
+                Global.outputDirectory = this.outputDir.getAbsolutePath();
             } else if (key.equals("main_name")) {
                 this.mainFunctionName = value;
             } else if (key.equals("start_addr")) {
@@ -118,11 +123,13 @@ public class TypeForge extends GhidraScript {
 
         if (this.outputDir == null) {
             this.outputDir = askDirectory("TypeForge Output Directory", "Use as output path");
+            Global.outputDirectory = this.outputDir.getAbsolutePath();
         }
 
         if (this.mainFunctionName == null) {
             try {
-                this.mainFunctionName = askString("Name of the main procedure", "What is the name of the main function in the executable?");
+                this.mainFunctionName = askString("Name of the main procedure",
+                        "What is the name of the main function in the executable?");
             } catch (CancelledException e) {
                 this.mainFunctionName = "main";
             }
@@ -131,7 +138,7 @@ public class TypeForge extends GhidraScript {
 
     protected void prepareOutputDirectory() throws Exception {
         if (this.outputDir == null) {
-            Logging.error("TypeForge","Output directory not specified");
+            Logging.error("TypeForge", "Output directory not specified");
             throw new IllegalArgumentException("Output directory not specified");
         }
 

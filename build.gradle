@@ -34,7 +34,7 @@ plugins {
 }
 
 //----------------------START "DO NOT MODIFY" SECTION------------------------------
-def ghidraInstallDir = "/home/h1k0/sectools/ghidra_11.0.3_PUBLIC" // Modify `ghidraInstallDir` to your Ghidra installation directory
+def ghidraInstallDir = "/Applications/ghidra_12.1.3_PUBLIC" // Modify `ghidraInstallDir` to your Ghidra installation directory
 
 if (System.env.GHIDRA_INSTALL_DIR) {
 	ghidraInstallDir = System.env.GHIDRA_INSTALL_DIR
@@ -84,6 +84,7 @@ dependencies {
 	implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.4.2'
 	implementation 'com.fasterxml.jackson.core:jackson-annotations:2.13.0'
 	implementation 'org.jgrapht:jgrapht-core:1.5.1'
+	implementation 'com.github.jnr:jnr-ffi:2.2.16'
 
 	testImplementation('org.junit.jupiter:junit-jupiter-api:5.8.2')
 	testRuntimeOnly('org.junit.jupiter:junit-jupiter-engine:5.8.2')
